@@ -65,6 +65,11 @@ _styles: |
     aspect-ratio: 1 / 1;
   }
 
+  .gallery-media.gallery-media--natural video {
+    aspect-ratio: auto;
+    height: auto;
+  }
+
   .gallery-caption {
     margin-top: 0.75rem;
     color: var(--global-gray-text-color) !important;
@@ -114,6 +119,85 @@ _styles: |
     }
   }
 ---
+
+<section class="gallery-section" aria-labelledby="gallery-barchan">
+  <h2 id="gallery-barchan" class="gallery-section-title type-section-title">Formation of a subaqueous barchan dune</h2>
+  <p class="gallery-section-description type-body">
+    An initially conical pile of glass beads settles in still water. As water flows from left to right, the pile develops two downstream horns and takes on a crescent shape.
+    For a qualitative comparison, see <a href="https://arxiv.org/pdf/1712.07162#page=2">Fig. 2(a)</a> in
+    <a href="https://doi.org/10.1103/PhysRevE.96.062906">Alvarez and Franklin, <em>Phys. Rev. E</em> <strong>96</strong>, 062906 (2017)</a>.
+  </p>
+  <div class="gallery-grid gallery-grid--paired">
+    <figure class="gallery-item">
+      <div class="gallery-media gallery-media--natural">
+        <video width="960" height="1440" controls autoplay muted loop playsinline preload="metadata">
+          <source src="{{ '/assets/video/gallery/barchan-top.mp4' | relative_url }}" type="video/mp4">
+        </video>
+      </div>
+      <figcaption class="gallery-caption type-body">
+        <span class="gallery-caption-label">Top view.</span> From top to bottom, the panels show the grains, their speed and their height above the bed.
+      </figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <div class="gallery-media gallery-media--natural">
+        <video width="960" height="1440" controls autoplay muted loop playsinline preload="metadata">
+          <source src="{{ '/assets/video/gallery/barchan-oblique.mp4' | relative_url }}" type="video/mp4">
+        </video>
+      </div>
+      <figcaption class="gallery-caption type-body">
+        <span class="gallery-caption-label">Oblique view (slow motion).</span> Flow pathlines, particle speed and vortices identified by the
+        <span class="math">\(Q\)</span>-criterion and colored by streamwise velocity.
+      </figcaption>
+    </figure>
+  </div>
+  <p class="gallery-caption type-body">
+    <span class="gallery-caption-label">Simulation details.</span> The simulation uses two-way coupling between the water flow and a soft-sphere discrete element model of the grains, including friction and rolling resistance.
+    A total of <span class="math">\(63309\)</span> glass beads, <span class="math">\(0.4\)</span>–<span class="math">\(0.6\,\mathrm{mm}\)</span> in diameter, move over a bed of <span class="math">\(76800\)</span> fixed beads.
+    The mean flow speed reaches <span class="math">\(0.294\,\mathrm{m/s}\)</span>.
+    The <span class="math">\(160\,\mathrm{mm} \times 120\,\mathrm{mm} \times 25\,\mathrm{mm}\)</span> domain is discretized on a
+    <span class="math">\(320 \times 300 \times 80\)</span> grid.
+  </p>
+</section>
+
+<section class="gallery-section" aria-labelledby="gallery-volcano">
+  <h2 id="gallery-volcano" class="gallery-section-title type-section-title">Volcanic eruption plume</h2>
+  <p class="gallery-section-description type-body">
+    Hot water vapor and volcanic ash rise through a windless, stratified atmosphere and spread out to form an umbrella cloud.
+    This idealized simulation is based on the 1991 eruption of Mount Pinatubo in the Philippines, with the setup adapted from
+    <a href="https://doi.org/10.1016/j.jvolgeores.2016.01.017">Costa et al., <em>J. Volcanol. Geotherm. Res.</em> <strong>326</strong>, 2–25 (2016)</a>.
+  </p>
+  <div class="gallery-grid">
+    <figure class="gallery-item">
+      <div class="gallery-media gallery-media--natural">
+        <video width="1600" height="1200" controls autoplay muted loop playsinline preload="metadata">
+          <source src="{{ '/assets/video/gallery/volcanic-ash-cloud.mp4' | relative_url }}" type="video/mp4">
+        </video>
+      </div>
+      <figcaption class="gallery-caption type-body">
+        <span class="gallery-caption-label">Volcanic ash cloud (volume rendering).</span> The camera is at ground level, <span class="math">\(30\,\mathrm{km}\)</span> from the vent, and points <span class="math">\(30^\circ\)</span> above the horizon.
+      </figcaption>
+    </figure>
+
+    <figure class="gallery-item">
+      <div class="gallery-media gallery-media--natural">
+        <video width="2400" height="960" controls autoplay muted loop playsinline preload="metadata">
+          <source src="{{ '/assets/video/gallery/volcanic-eruption-plume.mp4' | relative_url }}" type="video/mp4">
+        </video>
+      </div>
+      <figcaption class="gallery-caption type-body">
+        <span class="gallery-caption-label">Side view.</span> The upper panels show the ash as a volume rendering (left) and as Lagrangian particles (right).
+        The lower panels show gas temperature (left) and water vapor mass fraction (right).
+      </figcaption>
+    </figure>
+
+  </div>
+  <p class="gallery-caption type-body">
+    <span class="gallery-caption-label">Simulation details.</span> The Euler–Lagrange simulation solves the compressible Navier–Stokes equations for a multicomponent gas
+    and the equations of particle motion and heat transfer, with two-way coupling of momentum and heat.
+    The <span class="math">\(144\,\mathrm{km} \times 144\,\mathrm{km} \times 60\,\mathrm{km}\)</span> domain is discretized on a nonuniform <span class="math">\(160 \times 160 \times 128\)</span> grid.
+    Simulating <span class="math">\(20\,\mathrm{min}\)</span> of continuous eruption took about <span class="math">\(11\,\mathrm{h}\)</span> on a single NVIDIA RTX 5070 Ti.
+  </p>
+</section>
 
 <section class="gallery-section" aria-labelledby="gallery-2d-hit">
   <h2 id="gallery-2d-hit" class="gallery-section-title type-section-title">Two-dimensional homogeneous isotropic turbulence (HIT)</h2>
