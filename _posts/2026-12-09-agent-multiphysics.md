@@ -2,6 +2,10 @@
 layout: post
 title: 利用 Agent 开发多物理场求解器
 date: 2026-12-09
+lang: zh-CN
+toc:
+  beginning: true
+  label: 目录
 description: 从云雨演化、火山喷发到沙丘形成，谈谈我如何与 Agent 一起设计、验证和迭代开发多物理场求解器。
 simulations:
   - id: waves
@@ -91,7 +95,7 @@ _styles: |
   }
   #markdown-content .note-ref, #注释 + ol li { scroll-margin-top: 100px; }
   #markdown-content #注释 + ol li { color: var(--global-gray-text-color); }
-  .solver-note { position: fixed; z-index: 1100; width: min(360px, 100vw - 40px); padding: 14px; background: white; color: #40454a; box-shadow: 0 3px 18px #0002; font-size: 14px; line-height: 1.65; overflow: auto; overflow-wrap: anywhere; }
+  .solver-note { position: fixed; z-index: 1100; width: min(360px, 100vw - 40px); padding: 14px; background: var(--global-card-bg-color); color: var(--global-body-gray-color); border: 1px solid var(--global-divider-color); box-shadow: 0 3px 18px #0002; font-size: 14px; line-height: 1.65; overflow: auto; overflow-wrap: anywhere; }
   .blog-article .post-header .post-title { font-size: 40px; text-align: left; }
   .blog-article .post-header :is(.post-meta, .blog-post-meta__item) { font-size: 14px; color: var(--global-gray-text-color); }
   body .blog-article #markdown-content :is(p, li, blockquote, h2, h3) { text-align: left; }
@@ -116,7 +120,8 @@ _styles: |
   body .blog-article #markdown-content figure > figcaption { margin: 12px 0 0; font-size: 14px; line-height: 1.65; font-style: normal; text-align: left; color: var(--global-gray-text-color) !important; }
   body .blog-article #markdown-content > figure > figcaption { text-align: center; text-align-last: center; }
   #markdown-content .solver-diagram { overflow-x: auto; margin: 0; background: white; }
-  #markdown-content .solver-diagram img { display: block; margin: auto; max-width: none; height: auto; border: none; border-radius: 0; box-shadow: none; }
+  #markdown-content .solver-diagram img { display: block; margin: auto; max-width: 100%; height: auto; border: none; border-radius: 0; box-shadow: none; }
+  .diagram-toggle { display: none; }
   #markdown-content pre { overflow: auto; white-space: pre; }
   .case-picker:not([hidden]) { display: flex; gap: 1.3rem; margin-bottom: 1rem; }
   .case-picker button { font: inherit; color: var(--global-text-color); border: 0; border-bottom: 2px solid transparent; background: none; padding: .25rem 0; }
@@ -136,7 +141,11 @@ _styles: |
   .case-caption { display: block; text-align: left; color: var(--global-gray-text-color); }
   .case-caption strong { color: var(--global-text-color); }
   .case-caption + .case-caption { margin-top: 4px; }
-  @media (max-width: 719px) { #markdown-content .solver-diagram picture img { width: 16.875em !important; } }
+  @media (max-width: 719px) {
+    #markdown-content .solver-diagram picture img { width: 16.875em !important; }
+    #markdown-content .solver-diagram.is-expanded img { min-width: 135%; max-width: none; }
+    .diagram-toggle { display: block; margin: 0 0 .25rem auto; padding: .4rem; font: inherit; font-size: 14px; background: none; border: none; color: var(--global-theme-color); }
+  }
   @media (max-width: 600px) {
     .case-picker:not([hidden]) { justify-content: space-between; gap: .25rem; font-size: .9rem; }
     .case-picker span { display: none; }

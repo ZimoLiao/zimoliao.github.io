@@ -32,15 +32,22 @@ $(document).ready(function () {
         return hash && hash.startsWith("#") ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
       };
 
-      $myNav.on("click", 'a[href^="#"]', function (event) {
+      $myNav.find('a[href^="#"]').clone().appendTo("#publication-years");
+
+      $myNav.add("#publication-years").on("click", 'a[href^="#"]', function (event) {
         var targetSelector = $(this).attr("href");
         var target = getYearTarget(targetSelector);
 
         if (!target) return;
 
         event.preventDefault();
+        const search = document.getElementById("bibsearch");
+        if (search?.value) {
+          search.value = "";
+          search.dispatchEvent(new Event("input"));
+        }
         window.history.replaceState(null, "", targetSelector);
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
       });
 
       var initialTarget = getYearTarget(window.location.hash);

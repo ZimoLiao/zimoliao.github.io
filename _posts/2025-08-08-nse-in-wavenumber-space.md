@@ -2,6 +2,8 @@
 layout: post
 title: Navier-Stokes Equations in the Wavenumber Space
 date: 2025-08-08
+toc:
+  beginning: true
 description:
 tags: turbulence
 categories: notes

@@ -26,7 +26,7 @@ latest_posts:
 featured_repo: zimoliao/scholaraio
 ---
 
-I received my Ph.D. in Fluid Mechanics from the University of Science and Technology of China ([USTC](https://en.ustc.edu.cn/)) in November 2026. My doctoral research in the Department of Modern Mechanics was supervised by Prof. Xi-Yun Lu and Prof. Nan-Sheng Liu. My research interests lie in fluid dynamics, with a particular focus on [turbulence]({% post_url 2025-06-20-turbulence %}), its applications in geophysics, and related interdisciplinary fields.
+In November 2026, I received my Ph.D. in Fluid Mechanics from the University of Science and Technology of China ([USTC](https://en.ustc.edu.cn/)), where I was advised by Professors Xi-Yun Lu and Nan-Sheng Liu. My research interests lie in fluid dynamics, with a particular focus on [turbulence]({% post_url 2025-06-20-turbulence %}), its applications in geophysics, and related interdisciplinary fields.
 
 My recent work examines wall-bounded particle-laden turbulence, a challenging subject involving the interplay of turbulent dynamics and multiphase interactions across a broad parameter space.
 I aim to elucidate the mechanisms underlying particle-induced turbulence modulation via an integration of the statistical theory of turbulence (continuous phase) and kinetic theory (dispersed particulate phase), seeking a harmonious physical picture of this complex system.

@@ -51,12 +51,12 @@ layout: default
     </p>
   </header>
 
-  <article class="post-content type-body">
+  <article class="post-content type-body" lang="{{ page.lang | default: site.lang }}">
     {% if page.toc and page.toc.beginning %}
-      <div id="table-of-contents">
+      <details id="table-of-contents">
+        <summary>{{ page.toc.label | default: 'Contents' }}</summary>
         {% toc %}
-      </div>
-      <hr>
+      </details>
     {% endif %}
     <div id="markdown-content">
       {{ content }}

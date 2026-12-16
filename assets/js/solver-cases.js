@@ -1,7 +1,6 @@
 const showcase = document.querySelector(".solver-cases");
 const picker = showcase.querySelector(".case-picker");
 const controls = picker.querySelectorAll("button");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function showCase(selected) {
   for (const button of controls) {
@@ -9,16 +8,27 @@ function showCase(selected) {
     const active = button === selected;
     button.setAttribute("aria-pressed", String(active));
     figure.hidden = !active;
-    for (const film of figure.querySelectorAll("video")) {
-      if (!active) film.pause();
-      else if (!reduceMotion.matches && !navigator.connection?.saveData) film.play().catch(() => {});
-    }
   }
 }
 
 for (const button of controls) button.addEventListener("click", () => showCase(button));
 showCase(controls[0]);
 picker.hidden = false;
+
+for (const diagram of document.querySelectorAll(".solver-diagram")) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "diagram-toggle";
+  button.textContent = "放大查看";
+  button.setAttribute("aria-expanded", "false");
+  button.addEventListener("click", () => {
+    const expanded = diagram.classList.toggle("is-expanded");
+    button.setAttribute("aria-expanded", String(expanded));
+    button.textContent = expanded ? "适应屏宽" : "放大查看";
+    diagram.scrollLeft = 0;
+  });
+  diagram.before(button);
+}
 
 (() => {
   const popup = document.createElement("aside");

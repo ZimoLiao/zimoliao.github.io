@@ -1,0 +1,13 @@
+<div class="gallery-media">
+  <video
+    width="{{ include.width }}"
+    height="{{ include.height }}"
+    controls
+    muted
+    loop
+    playsinline
+    preload="none"
+    poster="{{ '/assets/video/gallery/posters/' | append: include.file | append: '.webp' | relative_url }}"
+    src="{{ '/assets/video/gallery/' | append: include.file | append: '.mp4' | relative_url }}"
+  ></video>
+</div>

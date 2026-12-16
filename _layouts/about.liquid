@@ -12,7 +12,7 @@ layout: default
     tabindex="-1"
   >
     <source
-      src="{{ '/assets/video/home/sp-vorticity-mag-half-white-4k-web.mp4' | relative_url }}"
+      src="{{ '/assets/video/home/sp-vorticity-mag-half-white-1080p-40s.mp4' | relative_url }}"
       type="video/mp4"
       media="(min-width: 992px) and (prefers-reduced-motion: no-preference)"
     >
@@ -32,9 +32,7 @@ layout: default
         {% endif %}
       </h1>
       <p class="desc type-body about-quote">{{ page.subtitle }}</p>
-    </header>
 
-    <article>
       {% if page.profile %}
         <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
           {% if page.profile.image %}
@@ -44,14 +42,14 @@ layout: default
             {% else %}
               {% assign profile_image_class = 'img-fluid rounded about-profile-image' %}
             {% endif %}
-            {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
+            {% capture sizes %}(max-width: 575.98px) 94px, (min-width: {{ site.max_width }}) 243px, 27vw{% endcapture %}
+            {% capture profile_alt %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
             {%
-              include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
+              include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=profile_alt
               cache_bust=true
             %}
           {% endif %}
-          {% if page.profile.more_info %}
+          {% if page.profile.more_info != blank %}
             <div class="more-info">{{ page.profile.more_info }}</div>
           {% endif %}
           {% if page.social %}
@@ -61,7 +59,9 @@ layout: default
           {% endif %}
         </div>
       {% endif %}
+    </header>
 
+    <article>
       <div class="clearfix type-body">{{ content }}</div>
 
       <!-- News -->

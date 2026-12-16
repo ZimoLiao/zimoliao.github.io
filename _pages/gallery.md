@@ -52,22 +52,9 @@ _styles: |
   .gallery-media video {
     display: block;
     width: 100%;
-    aspect-ratio: 3 / 1;
+    height: auto;
     object-fit: contain;
     background: #ffffff;
-  }
-
-  .gallery-media--45x16 video {
-    aspect-ratio: 45 / 16;
-  }
-
-  .gallery-media--square video {
-    aspect-ratio: 1 / 1;
-  }
-
-  .gallery-media.gallery-media--natural video {
-    aspect-ratio: auto;
-    height: auto;
   }
 
   .gallery-caption {
@@ -128,21 +115,13 @@ _styles: |
   </p>
   <div class="gallery-grid gallery-grid--paired">
     <figure class="gallery-item">
-      <div class="gallery-media gallery-media--natural">
-        <video width="1000" height="1440" controls autoplay muted loop playsinline preload="metadata">
-          <source src="{{ '/assets/video/gallery/virga-cloud.mp4' | relative_url }}" type="video/mp4">
-        </video>
-      </div>
+      {% include gallery-video.liquid file="virga-cloud" width=1000 height=1440 %}
       <figcaption class="gallery-caption type-body">
         <span class="gallery-caption-label">Cloud and virga.</span> Volume renderings viewed from the side (top) and looking up from the ground (bottom).
       </figcaption>
     </figure>
     <figure class="gallery-item">
-      <div class="gallery-media gallery-media--natural">
-        <video width="1000" height="1440" controls autoplay muted loop playsinline preload="metadata">
-          <source src="{{ '/assets/video/gallery/virga-drops.mp4' | relative_url }}" type="video/mp4">
-        </video>
-      </div>
+      {% include gallery-video.liquid file="virga-drops" width=1000 height=1440 %}
       <figcaption class="gallery-caption type-body">
         <span class="gallery-caption-label">Droplet motion.</span> Droplets are colored by radius (top) and vertical velocity (bottom). Red indicates downward motion and blue upward motion.
       </figcaption>
@@ -166,21 +145,13 @@ _styles: |
   </p>
   <div class="gallery-grid gallery-grid--paired">
     <figure class="gallery-item">
-      <div class="gallery-media gallery-media--natural">
-        <video width="960" height="1440" controls autoplay muted loop playsinline preload="metadata">
-          <source src="{{ '/assets/video/gallery/barchan-top.mp4' | relative_url }}" type="video/mp4">
-        </video>
-      </div>
+      {% include gallery-video.liquid file="barchan-top" width=960 height=1440 %}
       <figcaption class="gallery-caption type-body">
         <span class="gallery-caption-label">Top view.</span> From top to bottom, the panels show the grains, their speed and their height above the bed.
       </figcaption>
     </figure>
     <figure class="gallery-item">
-      <div class="gallery-media gallery-media--natural">
-        <video width="960" height="1440" controls autoplay muted loop playsinline preload="metadata">
-          <source src="{{ '/assets/video/gallery/barchan-oblique.mp4' | relative_url }}" type="video/mp4">
-        </video>
-      </div>
+      {% include gallery-video.liquid file="barchan-oblique" width=960 height=1440 %}
       <figcaption class="gallery-caption type-body">
         <span class="gallery-caption-label">Oblique view (slow motion).</span> Flow pathlines, particle speed and vortices identified by the
         <span class="math">\(Q\)</span>-criterion and colored by streamwise velocity.
@@ -207,22 +178,14 @@ _styles: |
   </p>
   <div class="gallery-grid">
     <figure class="gallery-item">
-      <div class="gallery-media gallery-media--natural">
-        <video width="1600" height="1200" controls autoplay muted loop playsinline preload="metadata">
-          <source src="{{ '/assets/video/gallery/volcanic-ash-cloud.mp4' | relative_url }}" type="video/mp4">
-        </video>
-      </div>
+      {% include gallery-video.liquid file="volcanic-ash-cloud" width=1600 height=1200 %}
       <figcaption class="gallery-caption type-body">
         <span class="gallery-caption-label">Volcanic ash cloud (volume rendering).</span> The camera is at ground level, <span class="math">\(30\,\mathrm{km}\)</span> from the vent, and points <span class="math">\(30^\circ\)</span> above the horizon.
       </figcaption>
     </figure>
 
     <figure class="gallery-item">
-      <div class="gallery-media gallery-media--natural">
-        <video width="2400" height="960" controls autoplay muted loop playsinline preload="metadata">
-          <source src="{{ '/assets/video/gallery/volcanic-eruption-plume.mp4' | relative_url }}" type="video/mp4">
-        </video>
-      </div>
+      {% include gallery-video.liquid file="volcanic-eruption-plume" width=2400 height=960 %}
       <figcaption class="gallery-caption type-body">
         <span class="gallery-caption-label">Side view.</span> The upper panels show the ash as a volume rendering (left) and as Lagrangian particles (right).
         The lower panels show gas temperature (left) and water vapor mass fraction (right).
@@ -245,11 +208,7 @@ _styles: |
   </p>
   <div class="gallery-grid gallery-grid--paired">
     <figure class="gallery-item">
-      <div class="gallery-media gallery-media--square">
-        <video controls autoplay muted loop playsinline preload="metadata">
-          <source src="{{ '/assets/video/gallery/hit-decaying-2d-vorticity-1024.mp4' | relative_url }}" type="video/mp4">
-        </video>
-      </div>
+      {% include gallery-video.liquid file="hit-decaying-2d-vorticity-1024" width=1024 height=1024 %}
       <figcaption class="gallery-caption type-body">
         <span class="gallery-caption-label">Decaying HIT.</span> Freely decaying turbulence after the forcing is switched off.
         You can see similar swirling patterns when you stir your morning coffee!
@@ -257,11 +216,7 @@ _styles: |
     </figure>
 
     <figure class="gallery-item">
-      <div class="gallery-media gallery-media--square">
-        <video controls autoplay muted loop playsinline preload="metadata">
-          <source src="{{ '/assets/video/gallery/hit-forced-2d-vorticity-1024.mp4' | relative_url }}" type="video/mp4">
-        </video>
-      </div>
+      {% include gallery-video.liquid file="hit-forced-2d-vorticity-1024" width=1024 height=1024 %}
       <figcaption class="gallery-caption type-body">
         <span class="gallery-caption-label">Forced HIT.</span> Turbulence sustained by continuous energy input from random forcing.
       </figcaption>
@@ -279,44 +234,28 @@ _styles: |
   </p>
   <div class="gallery-grid gallery-grid--paired">
     <figure class="gallery-item">
-      <div class="gallery-media gallery-media--square">
-        <video controls autoplay muted loop playsinline preload="metadata">
-          <source src="{{ '/assets/video/gallery/hit-cohesive-cluster-breakup-2mm.mp4' | relative_url }}" type="video/mp4">
-        </video>
-      </div>
+      {% include gallery-video.liquid file="hit-cohesive-cluster-breakup-2mm" width=1920 height=1920 %}
       <figcaption class="gallery-caption type-body">
         <span class="gallery-caption-label">Close-up with vorticity.</span>
       </figcaption>
     </figure>
 
     <figure class="gallery-item">
-      <div class="gallery-media gallery-media--square">
-        <video controls autoplay muted loop playsinline preload="metadata">
-          <source src="{{ '/assets/video/gallery/hit-cohesive-cluster-breakup-8mm.mp4' | relative_url }}" type="video/mp4">
-        </video>
-      </div>
+      {% include gallery-video.liquid file="hit-cohesive-cluster-breakup-8mm" width=1920 height=1920 %}
       <figcaption class="gallery-caption type-body">
         <span class="gallery-caption-label">Full domain with vorticity.</span>
       </figcaption>
     </figure>
 
     <figure class="gallery-item">
-      <div class="gallery-media gallery-media--square">
-        <video controls autoplay muted loop playsinline preload="metadata">
-          <source src="{{ '/assets/video/gallery/hit-cohesive-cluster-particles-only-2mm.mp4' | relative_url }}" type="video/mp4">
-        </video>
-      </div>
+      {% include gallery-video.liquid file="hit-cohesive-cluster-particles-only-2mm" width=1920 height=1920 %}
       <figcaption class="gallery-caption type-body">
         <span class="gallery-caption-label">Close-up, particles only.</span>
       </figcaption>
     </figure>
 
     <figure class="gallery-item">
-      <div class="gallery-media gallery-media--square">
-        <video controls autoplay muted loop playsinline preload="metadata">
-          <source src="{{ '/assets/video/gallery/hit-cohesive-cluster-particles-only-8mm.mp4' | relative_url }}" type="video/mp4">
-        </video>
-      </div>
+      {% include gallery-video.liquid file="hit-cohesive-cluster-particles-only-8mm" width=1920 height=1920 %}
       <figcaption class="gallery-caption type-body">
         <span class="gallery-caption-label">Full domain, particles only.</span>
       </figcaption>
@@ -329,11 +268,7 @@ _styles: |
   <h2 id="gallery-channel-flow" class="gallery-section-title type-section-title">Turbulent channel flows</h2>
   <div class="gallery-grid">
     <figure class="gallery-item">
-      <div class="gallery-media">
-        <video controls autoplay muted loop playsinline preload="metadata">
-          <source src="{{ '/assets/video/gallery/sp-vorticity-mag-white-ppt-under30mb.mp4' | relative_url }}" type="video/mp4">
-        </video>
-      </div>
+      {% include gallery-video.liquid file="sp-vorticity-mag-white-ppt-under30mb" width=1920 height=640 %}
       <figcaption class="gallery-caption type-body">
         Volume rendering of vorticity magnitude in incompressible turbulent channel flow at
         <span class="math">\(Re_b = 5150\)</span> (corresponding to <span class="math">\(Re_\tau \approx 300\)</span>). The computational domain is
@@ -343,14 +278,7 @@ _styles: |
     </figure>
 
     <figure class="gallery-item">
-      <div class="gallery-media gallery-media--45x16">
-        <video controls autoplay muted loop playsinline preload="metadata">
-          <source
-            src="{{ '/assets/video/gallery/ptcl-flow-lowUf-colorbyVp-3dview-3600x1280-web.mp4' | relative_url }}"
-            type="video/mp4"
-          >
-        </video>
-      </div>
+      {% include gallery-video.liquid file="ptcl-flow-lowUf-colorbyVp-3dview-3600x1280-web" width=3600 height=1280 %}
       <figcaption class="gallery-caption type-body">
         Volume rendering of vorticity magnitude in four-way coupled particle-laden turbulent channel flow at
         <span class="math">\(Re_b = 5150\)</span> and <span class="math">\(St^+ = 100\)</span>, a regime of pronounced drag reduction
@@ -363,3 +291,5 @@ _styles: |
 
   </div>
 </section>
+
+<script src="{{ '/assets/js/visible-videos.js' | relative_url | bust_file_cache }}" defer></script>
