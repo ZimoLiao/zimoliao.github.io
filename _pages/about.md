@@ -33,4 +33,4 @@ I aim to elucidate the mechanisms underlying particle-induced turbulence modulat
 
 I am drawn to three kinds of scientific work in particular: discovering and constructing mathematical structures of the physical world, solving physical puzzles from clues and evidence, and reproducing and understanding natural phenomena, especially geophysical processes (see my [Gallery](/gallery/)).
 
-Outside academia, I enjoy indie development, especially building AI applications, and spending time with films.
+Outside academia, I enjoy indie development and spending time with films.
