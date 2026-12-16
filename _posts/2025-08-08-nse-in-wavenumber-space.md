@@ -30,7 +30,7 @@ $$
 \nabla\cdot\boldsymbol{u}=0.
 $$
 
-It can also be written in index form as
+These equations can also be written in index form as
 
 $$
 \frac{\partial u_l}{\partial t}+u_m\frac{\partial u_l}{\partial x_m}=-\frac{\partial p}{\partial x_l}+\nu \frac{\partial^2 u_l}{\partial x_m\partial x_m}+f_l,

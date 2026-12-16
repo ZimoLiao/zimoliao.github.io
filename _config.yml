@@ -10,9 +10,9 @@ chinese_name: "廖紫默"
 contact_note: >
   Contact me through these links.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Zi-Mo Liao is a Ph.D. candidate in fluid mechanics at USTC, working on turbulence, multiphase flows, and high-performance computational fluid dynamics.
+  Zi-Mo Liao holds a Ph.D. in fluid mechanics from USTC and studies turbulence, multiphase flows, and high-performance computational fluid dynamics.
 footer_text: >
-  Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
+  Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with the <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 keywords: # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)

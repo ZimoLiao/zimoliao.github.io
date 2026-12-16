@@ -2,7 +2,7 @@
 layout: post
 title: 利用 Agent 开发多物理场求解器
 date: 2026-12-09
-description: 从云滴、火山灰到水下沙丘，谈谈我如何与 Agent 一起设计、验证和迭代多物理场求解器。
+description: 从云雨演化、火山喷发到沙丘形成，谈谈我如何与 Agent 一起设计、验证和迭代开发多物理场求解器。
 simulations:
   - id: waves
     name: 云和雨
@@ -65,7 +65,7 @@ simulations:
             width: 5
             height: 2
             focus: true
-            label: 卡塔尔 Khawr al Udayd的新月形沙丘，点击查看完整原图
+            label: 卡塔尔 Khawr al Udayd 的新月形沙丘，点击查看完整原图
             credit: 左上 · 卡塔尔 Khawr al Udayd（局部，水平翻转） · Em and Ernie
             provider: Wikimedia Commons
             source: https://commons.wikimedia.org/wiki/File:Dunes_at_Khawr_al_Udayd_in_2004.jpg
