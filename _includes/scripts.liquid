@@ -1,33 +1,33 @@
-<!-- jQuery -->
-<script
-  src="{{ site.third_party_libraries.jquery.url.js }}"
-  integrity="{{ site.third_party_libraries.jquery.integrity.js }}"
-  crossorigin="anonymous"
-></script>
+{% assign use_common = false %}
+{% if page.toc.sidebar
+  or content contains 'publications-year-toc'
+  or content contains 'data-toggle="popover"'
+  or content contains 'abstract btn'
+  or content contains 'bibtex btn'
+  or content contains 'award btn'
+%}
+  {% assign use_common = true %}
+{% endif %}
 
-<!-- Bootsrap & MDB scripts -->
-<script src="{{ '/assets/js/bootstrap.bundle.min.js' | relative_url }}"></script>
-<script
-  src="{{ site.third_party_libraries.mdb.url.js }}"
-  integrity="{{ site.third_party_libraries.mdb.integrity.js }}"
-  crossorigin="anonymous"
-></script>
-
-{% if site.enable_masonry %}
-  <!-- Masonry & imagesLoaded -->
+{% comment %}The homepage navigation stays expanded even on phones.{% endcomment %}
+{% assign dropdowns = site.pages | where: 'dropdown', true %}
+{% if page.permalink != '/'
+  or dropdowns.size > 0
+  or use_common
+  or content contains 'data-toggle='
+  or page.pretty_table
+  or page.chart.chartjs
+  or page.images.lightbox2
+  or site.enable_tooltips
+  or site.search_enabled
+%}
   <script
     defer
-    src="{{ site.third_party_libraries.masonry.url.js }}"
-    integrity="{{ site.third_party_libraries.masonry.integrity.js }}"
+    src="{{ site.third_party_libraries.jquery.url.js }}"
+    integrity="{{ site.third_party_libraries.jquery.integrity.js }}"
     crossorigin="anonymous"
   ></script>
-  <script
-    defer
-    src="{{ site.third_party_libraries.imagesloaded.url.js }}"
-    integrity="{{ site.third_party_libraries.imagesloaded.integrity.js }}"
-    crossorigin="anonymous"
-  ></script>
-  <script defer src="{{ '/assets/js/masonry.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
+  <script defer src="{{ '/assets/js/bootstrap.bundle.min.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 
 {% if page.mermaid and page.mermaid.enabled %}
@@ -149,17 +149,11 @@
 
 {% if site.enable_tooltips %}
   <!-- Tooltips -->
-  <script src="{{ '/assets/js/tooltips-setup.js' | relative_url | bust_file_cache }}"></script>
+  <script defer src="{{ '/assets/js/tooltips-setup.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 
-{% if site.enable_medium_zoom %}
-  <!-- Medium Zoom JS -->
-  <script
-    defer
-    src="{{ site.third_party_libraries.medium_zoom.url.js }}"
-    integrity="{{ site.third_party_libraries.medium_zoom.integrity.js }}"
-    crossorigin="anonymous"
-  ></script>
+{% if site.enable_medium_zoom and content contains 'data-zoomable' %}
+  <script defer src="{{ '/assets/js/medium-zoom.min.js' | relative_url | bust_file_cache }}"></script>
   <script defer src="{{ '/assets/js/zoom.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 
@@ -179,63 +173,53 @@
   ></script>
 {% endif %}
 
-<!-- Load Common JS -->
-<script src="{{ '/assets/js/no_defer.js' | relative_url | bust_file_cache }}"></script>
-<script defer src="{{ '/assets/js/common.js' | relative_url | bust_file_cache }}"></script>
+{% if use_common %}
+  <script defer src="{{ '/assets/js/common.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
 {% if page.featured_repo %}
   <script defer src="{{ '/assets/js/featured-repo.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
-<script defer src="{{ '/assets/js/copy_code.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
+{% if content contains '<pre' %}
+  <script defer src="{{ '/assets/js/copy_code.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
 
 <!-- Badges -->
-{% if site.enable_publication_badges.altmetric %}
+{% if site.enable_publication_badges.altmetric and content contains 'altmetric-embed' %}
   <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
 {% endif %}
-{% if site.enable_publication_badges.dimensions %}
+{% if site.enable_publication_badges.dimensions and content contains '__dimensions_badge_embed__' %}
   <script async src="https://badge.dimensions.ai/badge.js"></script>
 {% endif %}
 
-{% if site.enable_math %}
-  <!-- MathJax -->
-  <script
-    defer
-    type="text/javascript"
-    id="MathJax-script"
-    src="{{ site.third_party_libraries.mathjax.url.js }}"
-    integrity="{{ site.third_party_libraries.mathjax.integrity.js }}"
-    crossorigin="anonymous"
-  ></script>
-  {% unless page.pseudocode %}
-    <script src="{{ '/assets/js/mathjax-setup.js' | relative_url | bust_file_cache }}"></script>
+{% if site.enable_math and page.math != false %}
+  {% if page.math or page.pseudocode or content contains '\(' or content contains '\[' or content contains '$' %}
+    <!-- MathJax -->
+    {% unless page.pseudocode %}
+      <script defer src="{{ '/assets/js/mathjax-setup.js' | relative_url | bust_file_cache }}"></script>
+    {% else %}
+      <script src="{{ '/assets/js/pseudocode-setup.js' | relative_url | bust_file_cache }}"></script>
+      <script
+        type="text/javascript"
+        src="{{ site.third_party_libraries.pseudocode.url.js }}"
+        integrity="{{ site.third_party_libraries.pseudocode.integrity.js }}"
+        crossorigin="anonymous"
+      ></script>
+    {% endunless %}
     <script
       defer
-      src="{{ site.third_party_libraries.polyfill.url.js }}"
-      crossorigin="anonymous"
-    ></script>
-  {% else %}
-    <script src="{{ '/assets/js/pseudocode-setup.js' | relative_url | bust_file_cache }}"></script>
-    <script
       type="text/javascript"
-      src="{{ site.third_party_libraries.pseudocode.url.js }}"
-      integrity="{{ site.third_party_libraries.pseudocode.integrity.js }}"
+      id="MathJax-script"
+      src="{{ site.third_party_libraries.mathjax.url.js }}"
+      integrity="{{ site.third_party_libraries.mathjax.integrity.js }}"
       crossorigin="anonymous"
     ></script>
-  {% endunless %}
+  {% endif %}
 {% endif %}
 
 {% if site.enable_google_analytics %}
   <!-- Analytics -->
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-
-    gtag('config', '{{ site.google_analytics }}');
-  </script>
   <script defer src="{{ '/assets/js/google-analytics-setup.js' | relative_url }}"></script>
 {% endif %}
 

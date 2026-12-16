@@ -1,0 +1,4 @@
+# Intrinsic width and height reserve space while the thumbnail loads.
+ga-jfm-2025-plt.jpeg: [2400, 1200]
+ga-jfm-2023-rvmd.png: [2384, 1000]
+gpu-pp-dns-collision.png: [4787, 2354]

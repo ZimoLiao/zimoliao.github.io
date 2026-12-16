@@ -4,7 +4,6 @@
   class="featured-repo-card"
   data-featured-repo
   data-repo="{{ include.repository }}"
-  data-repo-url="{{ repo_url }}"
   data-state="loading"
 >
   <div class="featured-repo-card__title-row">
@@ -20,11 +19,8 @@
     </h3>
     <span class="featured-repo-card__badge">GitHub</span>
   </div>
-  <p class="featured-repo-card__description">Loading repository metadata...</p>
-  <div class="featured-repo-card__meta">
-    <span><i class="ti ti-loader-2"></i>Fetching details</span>
-  </div>
-  <div class="featured-repo-card__actions">
-    <span class="featured-repo-card__status">Preparing repository card.</span>
-  </div>
+  <p class="featured-repo-card__description">
+    {{ site.data.repositories.descriptions[include.repository] | default: 'Open-source work on GitHub.' | escape }}
+  </p>
+  <div class="featured-repo-card__meta"></div>
 </div>

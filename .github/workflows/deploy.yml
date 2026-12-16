@@ -8,6 +8,7 @@ on:
       - "assets/**"
       - "_sass/**"
       - "_scripts/**"
+      - "_tools/subset_fonts.py"
       - "**.bib"
       - "**.html"
       - "**.js"
@@ -24,6 +25,7 @@ on:
       - "assets/**"
       - "_sass/**"
       - "_scripts/**"
+      - "_tools/subset_fonts.py"
       - "**.bib"
       - "**.html"
       - "**.js"
@@ -59,13 +61,15 @@ jobs:
           value: ${{ github.repository }}
       - name: Install and Build 🔧
         run: |
-          sudo apt-get update && sudo apt-get install -y imagemagick
+          sudo apt-get update && sudo apt-get install -y imagemagick python3-fonttools python3-brotli
           export JEKYLL_ENV=production
           bundle exec jekyll build
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Subset fonts used by the rendered site
+        run: /usr/bin/python3 _tools/subset_fonts.py _site
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4

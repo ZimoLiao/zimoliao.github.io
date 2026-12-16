@@ -5,3 +5,7 @@ repo_description_lines_max: 2
 
 github_repos:
   - zimoliao/rvmd
+
+# Render the existing description before the live GitHub metadata arrives.
+descriptions:
+  zimoliao/scholaraio: "Scholar All-In-One: A research infrastructure for AI agents"

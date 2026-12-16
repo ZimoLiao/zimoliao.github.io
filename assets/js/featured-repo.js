@@ -58,7 +58,7 @@
 
   function applyRepoError(card) {
     card.dataset.state = "fallback";
-    card.querySelector(".featured-repo-card__status").textContent = "GitHub metadata is unavailable right now.";
+    card.querySelector(".featured-repo-card__meta").textContent = "GitHub metadata is unavailable right now.";
   }
 
   async function loadFeaturedRepoCard(card) {
@@ -79,28 +79,30 @@
 
   function loadFeaturedRepoCards() {
     const cards = document.querySelectorAll("[data-featured-repo]");
-    cards.forEach((card) => {
-      loadFeaturedRepoCard(card).catch(() => applyRepoError(card));
-    });
+    const load = (card) => loadFeaturedRepoCard(card).catch(() => applyRepoError(card));
+    if (!("IntersectionObserver" in global)) {
+      cards.forEach(load);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          observer.unobserve(target);
+          load(target);
+        }
+      },
+      { rootMargin: "240px 0px" }
+    );
+    cards.forEach((card) => observer.observe(card));
   }
 
   if (typeof document !== "undefined") {
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", loadFeaturedRepoCards);
-    } else {
-      loadFeaturedRepoCards();
-    }
+    loadFeaturedRepoCards();
   }
-
-  const exported = {
-    buildRepoCardHtml,
-    formatCompactCount,
-    formatUpdatedLabel,
-  };
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = exported;
+    module.exports = { buildRepoCardHtml, formatCompactCount, formatUpdatedLabel };
   }
-
-  global.featuredRepoCard = exported;
 })(typeof window !== "undefined" ? window : globalThis);

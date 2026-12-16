@@ -4,20 +4,15 @@ layout: default
 <div class="about-background" aria-hidden="true">
   <video
     class="about-background-video"
-    autoplay
     muted
     loop
     playsinline
-    preload="metadata"
+    preload="none"
     tabindex="-1"
-  >
-    <source
-      src="{{ '/assets/video/home/sp-vorticity-mag-half-white-1080p-40s.mp4' | relative_url }}"
-      type="video/mp4"
-      media="(min-width: 992px) and (prefers-reduced-motion: no-preference)"
-    >
-  </video>
+    data-src="{{ '/assets/video/home/sp-vorticity-mag-half-white-1080p-40s.mp4' | relative_url }}"
+  ></video>
 </div>
+<script defer src="{{ '/assets/js/home-background.js' | relative_url | bust_file_cache }}"></script>
 
 <div class="post about-home">
   <div class="about-glass">

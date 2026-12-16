@@ -804,6 +804,7 @@ footer.sticky-bottom {
 
   &__meta {
     display: flex;
+    min-height: 1.5em;
     flex-wrap: wrap;
     gap: 0.45rem 0.9rem;
     color: var(--global-text-color-light);
@@ -819,28 +820,6 @@ footer.sticky-bottom {
 
   &__meta-star {
     color: #d29922;
-  }
-
-  &__actions {
-    margin-top: 0.45rem;
-  }
-
-  &__status {
-    color: var(--global-text-color-light);
-    font-size: 0.75rem;
-    font-weight: 400;
-  }
-
-  &__fallback-link {
-    color: var(--global-theme-color);
-    font-weight: 500;
-    text-decoration: none;
-  }
-
-  &[data-state="ready"] {
-    .featured-repo-card__status {
-      display: none;
-    }
   }
 }
 
@@ -981,45 +960,6 @@ footer.sticky-bottom {
   }
 }
 
-// Projects
-
-.projects {
-  a {
-    text-decoration: none;
-
-    &:hover {
-      .card-title {
-        color: var(--global-theme-color);
-      }
-    }
-  }
-
-  .card {
-    img {
-      width: 100%;
-    }
-  }
-
-  .col {
-    padding-bottom: 1rem;
-  }
-
-  .grid-sizer,
-  .grid-item {
-    width: 250px;
-    margin-bottom: 10px;
-  }
-
-  h2.category {
-    color: var(--global-divider-color);
-    border-bottom: 1px solid var(--global-divider-color);
-    padding-top: 0.5rem;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    text-align: right;
-  }
-}
-
 // Publications
 
 .publications {
@@ -1058,6 +998,8 @@ footer.sticky-bottom {
       margin-bottom: 1rem;
 
       .preview {
+        width: 100%;
+        height: auto;
       }
 
       .abbr {

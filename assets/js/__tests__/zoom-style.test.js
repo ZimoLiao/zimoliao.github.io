@@ -2,13 +2,35 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const { runInNewContext } = require("node:vm");
 
-test("medium zoom uses a larger desktop margin and smaller mobile margin", () => {
-  const script = fs.readFileSync("assets/js/zoom.js", "utf8");
+test("zoom uses the current viewport and gives paper previews the full phone width", () => {
+  const window = { innerWidth: 390 };
+  let open;
+  const zoom = {
+    on(event, handler) {
+      assert.equal(event, "open");
+      open = handler;
+    },
+    update(options) {
+      this.margin = options.margin;
+    },
+  };
+  runInNewContext(fs.readFileSync(path.join(__dirname, "../zoom.js"), "utf8"), {
+    window,
+    document: { documentElement: {} },
+    mediumZoom: () => zoom,
+    getComputedStyle: () => ({ getPropertyValue: () => "#ffffff" }),
+  });
 
-  assert.match(script, /window\.innerWidth\s*>=\s*768/);
-  assert.match(script, /const margin = isDesktop \? 96 : 24/);
-  assert.match(script, /margin,/);
+  const preview = { matches: (selector) => selector === ".preview" };
+  open({ target: preview, detail: { zoom } });
+  assert.equal(zoom.margin, 0);
+  open({ target: { matches: () => false }, detail: { zoom } });
+  assert.equal(zoom.margin, 24);
+  window.innerWidth = 768;
+  open({ target: preview, detail: { zoom } });
+  assert.equal(zoom.margin, 96);
 });
 
 test("production CSS keeps medium zoom runtime classes", () => {
