@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 446" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#515151">
+<defs>
+<marker id="arrow" orient="auto" markerWidth="8" markerHeight="8" refX="6" refY="4">
+<path d="M1 1L6 4L1 7" fill="none" stroke="#848484"/>
+</marker>
+<marker id="read" markerWidth="8" markerHeight="8" refX="4" refY="4">
+<circle cx="4" cy="4" r="2.4" fill="white" stroke="#848484"/>
+</marker>
+</defs>
+<rect x="128.0" y="5.0" width="110" height="42" stroke="#c1e1ab" fill="#eff5eb"/>
+<text fill="#3e6135" x="183" y="26">通用组件</text>
+<rect x="272.0" y="5.0" width="110" height="42" stroke="#b6ade5" fill="#f3f2fa"/>
+<text fill="#574582" x="327" y="26">耦合模型</text>
+<path d="M183 51V65Q183 73 191 73H319Q327 73 327 65V51" fill="none" stroke="#848484" stroke-width="1.5"/>
+<path d="M255 73V95" fill="none" stroke="#848484" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="181.0" y="99.0" width="148" height="42" stroke="#cfcfcf" fill="#ededed"/>
+<text x="255" y="120">组装与初始化</text>
+<rect x="55.0" y="104.0" width="58" height="32" rx="16" stroke="#ffb19b" fill="#faf0ed"/>
+<text fill="#9c4430" x="84" y="120">配置</text>
+<path d="M117 120H176" fill="none" stroke="#848484" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M84 140V255" fill="none" stroke="#848484" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="6" y="261.0" width="114" height="42" stroke="#cfcfcf" fill="#ededed"/>
+<text x="63" y="282">统一运行编排</text>
+<path d="M255 145V158M255 181V194" fill="none" stroke="#848484" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="255" y="169">创建</text>
+<rect x="187" y="200" width="136" height="153" fill="#fcfbf8" stroke="#d9d5ce"/>
+<text fill="#5d5144" x="255" y="217">物理系统</text>
+<rect x="200.0" y="238.0" width="110" height="32" stroke="#c1e1ab" fill="#eff5eb"/>
+<text fill="#3e6135" x="255" y="254">组件实例</text>
+<rect x="200.0" y="307.0" width="110" height="32" stroke="#b6ade5" fill="#f3f2fa"/>
+<text fill="#574582" x="255" y="323">耦合实例</text>
+<path d="M255 274V303" fill="none" stroke="#848484" stroke-width="1.5"/>
+<path d="M124 282H182" fill="none" stroke="#848484" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="153" y="266">调度</text>
+<path d="M255 357V395" fill="none" stroke="#848484" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="208.0" y="401.0" width="94" height="32" rx="16" stroke="#ffb19b" fill="#faf0ed"/>
+<text fill="#9c4430" x="255" y="417">仿真结果</text>
+</svg>

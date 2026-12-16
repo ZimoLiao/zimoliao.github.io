@@ -37,7 +37,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
-        },{id: "post-navier-stokes-equations-in-the-wavenumber-space",
+        },{id: "post-利用-agent-开发多物理场求解器",
+        
+          title: "利用 Agent 开发多物理场求解器",
+        
+        description: "从云滴、火山灰到水下沙丘，谈谈我如何与 Agent 一起设计、验证和迭代多物理场求解器。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/agent-multiphysics/";
+          
+        },
+      },{id: "post-navier-stokes-equations-in-the-wavenumber-space",
         
           title: "Navier-Stokes Equations in the Wavenumber Space",
         

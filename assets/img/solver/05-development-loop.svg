@@ -1,0 +1,61 @@
+<svg id="development-loop-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="142.5 0 524.067 272" role="img" aria-labelledby="loop-title loop-desc">
+  <title id="loop-title">求解器与 Agent harness 的开发闭环</title>
+  <desc id="loop-desc">人类与 Agent 双向交互。Agent 设计和实现求解器，并根据验证与评估结果调整方案。Harness 同时支撑设计与实现、验证与评估，开发复盘用于更新 harness。</desc>
+  <!-- Required Notice: Copyright 2026 Zi-Mo Liao (廖紫默) -->
+  <defs>
+    <marker id="loop-arrow" viewBox="0 0 10 10" refX="7.15" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M 0.8 0.9 L 6.4 5 L 0.8 9.1" fill="none" stroke="#9d9b92" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <g fill="none" stroke="#9d9b92" stroke-width="1.5" stroke-linecap="round" marker-end="url(#loop-arrow)">
+    <path data-edge="agent-design" d="M 490.833 105.5 A 96 96 0 0 0 410.333 37"/>
+    <path data-edge="design-solver" d="M 281.667 37 A 96 96 0 0 0 201.167 105.5"/>
+    <path data-edge="solver-evaluation" d="M 201.167 166.5 A 96 96 0 0 0 281.667 235"/>
+    <path data-edge="evaluation-agent" d="M 410.333 235 A 96 96 0 0 0 490.833 166.5"/>
+    <path d="M 346 105.5 V 67.5"/>
+    <path d="M 346 166.5 V 204.5"/>
+    <path data-edge="agent-harness" d="M 454.833 136 H 400.833"/>
+    <path data-edge="agent-human" d="M 549.9 136 H 587.9" stroke-dasharray="4 4" marker-start="url(#loop-arrow)"/>
+  </g>
+
+  <g font-family="Microsoft YaHei, sans-serif" text-anchor="middle" dominant-baseline="central">
+    <g font-size="16">
+      <g data-panel="solver">
+        <rect x="148.5" y="113.5" width="80.667" height="45" fill="#faf0ed" stroke="#ffb19b"/>
+        <text x="188.833" y="136" fill="#9c4430">求解器</text>
+      </g>
+      <g data-panel="design">
+        <rect x="289.667" y="14.5" width="112.667" height="45" fill="#ededed" stroke="#cfcfcf"/>
+        <text x="346" y="37" fill="#515151">设计与实现</text>
+      </g>
+      <g data-panel="evaluation">
+        <rect x="289.667" y="212.5" width="112.667" height="45" fill="#ededed" stroke="#cfcfcf"/>
+        <text x="346" y="235" fill="#515151">验证与评估</text>
+      </g>
+      <g data-panel="agent">
+        <rect x="462.833" y="113.5" width="79.067" height="45" fill="#eff5eb" stroke="#c1e1ab"/>
+        <text x="502.367" y="136" fill="#3e6135">Agent</text>
+      </g>
+      <g data-panel="harness">
+        <rect x="299.167" y="113.5" width="93.667" height="45" fill="#f3f2fa" stroke="#b6ade5"/>
+        <text x="346" y="136" fill="#574582">Harness</text>
+      </g>
+      <g data-panel="human">
+        <rect x="595.9" y="113.5" width="64.667" height="45" fill="#faf0ed" stroke="#ffb19b"/>
+        <text x="628.233" y="136" fill="#9c4430">人类</text>
+      </g>
+    </g>
+    <g font-size="16" fill="#454545">
+      <rect x="328" y="76.5" width="36" height="20" fill="white"/>
+      <rect x="328" y="175.5" width="36" height="20" fill="white"/>
+      <text x="346" y="86.5">支撑</text>
+      <text x="346" y="185.5">支撑</text>
+      <g data-feedback-label="" transform="translate(427.833 136)">
+        <text x="0" y="-12">复盘</text>
+        <text x="0" y="10.9">更新</text>
+      </g>
+    </g>
+  </g>
+
+</svg>
