@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 56" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#5d5144">
+<defs>
+<marker id="arrow" orient="auto" markerWidth="8" markerHeight="8" refX="6" refY="4">
+<path d="M1 1L6 4L1 7" fill="none" stroke="#848484"/>
+</marker>
+<marker id="read" markerWidth="8" markerHeight="8" refX="4" refY="4">
+<circle cx="4" cy="4" r="2.4" fill="white" stroke="#848484"/>
+</marker>
+</defs>
+<text x="47" y="28">流场 (F)：</text>
+<rect x="88.0" y="12.0" width="50" height="32" stroke="#c1e1ab" fill="#eff5eb"/>
+<text fill="#3e6135" x="113" y="28">流场</text>
+<text x="211" y="28">标量场 (S)：</text>
+<rect x="263.0" y="12.0" width="66" height="32" stroke="#c1e1ab" fill="#eff5eb"/>
+<text fill="#3e6135" x="296" y="28">温度场</text>
+<rect x="336.0" y="12.0" width="66" height="32" stroke="#c1e1ab" fill="#eff5eb"/>
+<text fill="#3e6135" x="369" y="28">水汽场</text>
+<text x="503" y="28">拉格朗日颗粒 (P)：</text>
+<rect x="584.0" y="12.0" width="50" height="32" stroke="#c1e1ab" fill="#eff5eb"/>
+<text fill="#3e6135" x="609" y="28">云滴</text>
+</svg>

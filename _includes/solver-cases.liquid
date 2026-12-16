@@ -1,0 +1,69 @@
+<section class="solver-cases" id="cases" aria-label="多物理场仿真算例" lang="zh-CN">
+  <div class="case-picker" role="group" aria-label="切换算例" hidden>
+    {% for example in page.simulations %}
+      <button type="button" aria-pressed="{{ forloop.first }}" aria-controls="{{ example.id }}">
+        <span>0{{ forloop.index }}</span>{{ example.name }}
+      </button>
+    {% endfor %}
+  </div>
+  {% for example in page.simulations %}
+    <figure id="{{ example.id }}" class="case-view">
+      {% for row in example.rows %}
+        <div class="case-row">
+          {% for film in row.media %}
+            {% assign ratio = film.width | times: 1.0 | divided_by: film.height %}
+            <div class="case-cell" style="flex-grow: {{ ratio }}; aspect-ratio: {{ film.width }} / {{ film.height }}">
+              {% if film.focus %}
+                <a class="case-focus" href="{{ film.photo | relative_url }}" target="_blank" rel="noopener">
+                  <img loading="lazy" src="{{ film.photo | relative_url }}" alt="{{ film.label }}">
+                </a>
+              {% elsif film.photo %}
+                <img
+                  data-zoomable
+                  loading="{% if example.id == 'waves' %}eager{% else %}lazy{% endif %}"
+                  width="{{ film.width }}"
+                  height="{{ film.height }}"
+                  src="{{ film.photo | relative_url }}"
+                  alt="{{ film.label }}"
+                >
+              {% else %}
+                <video
+                  controls
+                  loop
+                  muted
+                  playsinline
+                  preload="none"
+                  width="{{ film.width }}"
+                  height="{{ film.height }}"
+                  aria-label="{{ example.name }} · {{ film.label }}"
+                  poster="{{ '/assets/video/solver/' | append: film.file | append: '.jpg' | relative_url }}"
+                  src="{{ '/assets/video/' | append: example.folder | append: '/' | append: film.file | append: '.mp4' | relative_url }}"
+                ></video>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+      <figcaption>
+        {% for caption in example.captions %}
+          <span class="case-caption"
+            ><strong>{{ caption.title }}</strong>{{ caption.description -}}
+          </span>
+        {% endfor %}
+        {% for row in example.rows %}
+          {% for item in row.media %}
+            {% if item.photo %}
+              <span class="case-credit">
+                {{- item.credit }} · <a href="{{ item.source }}">{{ item.provider }}</a>
+                {%- if item.license -%}
+                  （<a href="{{ item.license_url }}">{{ item.license }}</a>）
+                {%- endif -%}
+              </span>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </figcaption>
+    </figure>
+  {% endfor %}
+</section>
+<script src="{{ '/assets/js/solver-cases.js' | relative_url }}" defer></script>

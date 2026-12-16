@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 320" font-family="Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#515151">
+<defs>
+<marker id="arrow" orient="auto" markerWidth="8" markerHeight="8" refX="6" refY="4">
+<path d="M1 1L6 4L1 7" fill="none" stroke="#848484"/>
+</marker>
+<marker id="read" markerWidth="8" markerHeight="8" refX="4" refY="4">
+<circle cx="4" cy="4" r="2.4" fill="white" stroke="#848484"/>
+</marker>
+</defs>
+<g transform="translate(35 0)">
+<text x="27" y="26">F</text>
+<rect x="57.0" y="10.0" width="86" height="32" stroke="#b6ade5" fill="#f3f2fa"/>
+<text fill="#574582" x="100" y="26">标量输运</text>
+<text x="173" y="26">S</text>
+<path d="M40 26H57" fill="none" stroke="#848484" stroke-width="1.5" marker-start="url(#read)"/>
+<path d="M143 26h18" fill="none" stroke="#848484" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="27" y="80">F</text>
+<rect x="57.0" y="64.0" width="86" height="32" stroke="#b6ade5" fill="#f3f2fa"/>
+<text fill="#574582" x="100" y="80">液滴输运</text>
+<text x="173" y="80">P</text>
+<path d="M40 80H57" fill="none" stroke="#848484" stroke-width="1.5" marker-start="url(#read)"/>
+<path d="M143 80h18" fill="none" stroke="#848484" stroke-width="1.5" marker-end="url(#arrow)"/>
+</g>
+<g transform="translate(-189 112)">
+<text x="266" y="26">S</text>
+<rect x="296.0" y="10.0" width="56" height="32" stroke="#b6ade5" fill="#f3f2fa"/>
+<text fill="#574582" x="324" y="26">浮力</text>
+<text x="382" y="26">F</text>
+<path d="M279 26H296" fill="none" stroke="#848484" stroke-width="1.5" marker-start="url(#read)"/>
+<path d="M352 26h18" fill="none" stroke="#848484" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M324 59V42" fill="none" stroke="#848484" stroke-width="1.5" marker-start="url(#read)"/>
+<text x="324" y="80">S</text>
+</g>
+<g transform="translate(-400 214)">
+<text x="454" y="26">F</text>
+<rect x="484.0" y="10.0" width="102" height="32" stroke="#b6ade5" fill="#f3f2fa"/>
+<text fill="#574582" x="535" y="26">液滴热力学</text>
+<text x="616" y="26">P</text>
+<path d="M586 26h18" fill="none" stroke="#848484" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M484 26H467" fill="none" stroke="#848484" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M516 42V60" fill="none" stroke="#848484" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="516" y="80">S</text>
+<path d="M554 42V60" fill="none" stroke="#848484" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="554" y="80">S</text>
+</g>
+</svg>

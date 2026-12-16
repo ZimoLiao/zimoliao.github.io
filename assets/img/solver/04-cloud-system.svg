@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 16 440 267" role="img" aria-labelledby="title description">
+  <title id="title">湿湍流算例的组件与耦合</title>
+  <desc id="description">两个标量输运实例分别读取流场并更新温度场、水汽场。浮力读取温度场和水汽场并更新流场。液滴输运读取流场并更新云滴。液滴热力学与四个实例交换热量、水分和动量。</desc>
+  <defs>
+    <marker id="update" viewBox="0 0 10 10" refX="7.15" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0.8 0.9 L 6.4 5 L 0.8 9.1" fill="none" stroke="#9d9b92" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="read" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="3" fill="white" stroke="#9d9b92" stroke-width="1.5"/>
+    </marker>
+    <style>
+      .wires { fill: none; stroke: #9d9b92; stroke-width: 1.5; }
+      .reads { marker-end: url(#read); }
+      .updates { marker-end: url(#update); }
+      .instance { fill: #eff5eb; stroke: #c1e1ab; }
+      .model { fill: #f3f2fa; stroke: #b6ade5; }
+      text { font: 16px "Microsoft YaHei", sans-serif; text-anchor: middle; dominant-baseline: central; }
+      .instance-label { fill: #3e6135; }
+      .model-label { fill: #574582; }
+    </style>
+  </defs>
+  <!-- Distribute n ports on each panel side at k/(n+1), k = 1..n. -->
+  <g class="wires">
+    <g id="buoyancy-wires">
+      <path class="reads" d="M320 34 H81.333 Q71.333 34 71.333 44 V246"/>
+      <path class="reads" d="M376 34 H398.667 Q408.667 34 408.667 44 V246"/>
+      <path class="updates" d="M348 52 V91"/>
+    </g>
+    <g id="motion-wires">
+      <path class="reads" d="M284 109 H311"/>
+      <path class="updates" d="M196 109 H168"/>
+    </g>
+    <g id="thermodynamics-wires">
+      <path class="updates" d="M224 247 V197 Q224 187 214 187 H150 Q140 187 140 177 V127"/>
+      <path class="updates" d="M256 247 V197 Q256 187 266 187 H330 Q340 187 340 177 V127"/>
+      <path class="updates" d="M188 265 H118"/>
+      <path class="updates" d="M292 265 H362"/>
+    </g>
+    <g id="temperature-transport-wires">
+      <path class="updates" d="M116 65 H102.667 Q92.667 65 92.667 75 V247"/>
+      <path class="reads" d="M204 65 H322 Q332 65 332 75 V90"/>
+    </g>
+    <g id="vapor-transport-wires">
+      <path class="updates" d="M387.333 227 V247"/>
+      <path class="reads" d="M387.333 139 V119 Q387.333 109 377.333 109 H369"/>
+    </g>
+  </g>
+  <!-- Panels: width = 16px per Chinese character + 8px padding on each side; height = 28px before rotation. -->
+  <g class="instance">
+    <rect x="316" y="95" width="48" height="28"/>
+    <rect x="50" y="251" width="64" height="28"/>
+    <rect x="366" y="251" width="64" height="28"/>
+    <rect x="116" y="95" width="48" height="28"/>
+  </g>
+  <g class="model">
+    <rect x="120" y="51" width="80" height="28"/>
+    <rect x="347.333" y="169" width="80" height="28" transform="rotate(90 387.333 183)"/>
+    <rect x="324" y="20" width="48" height="28"/>
+    <rect x="200" y="95" width="80" height="28"/>
+    <rect x="192" y="251" width="96" height="28"/>
+  </g>
+  <g class="instance-label">
+    <text x="340" y="109">流场</text>
+    <text x="82" y="265">温度场</text>
+    <text x="398" y="265">水汽场</text>
+    <text x="140" y="109">云滴</text>
+  </g>
+  <g class="model-label">
+    <text x="160" y="65">标量输运</text>
+    <text x="387.333" y="183" transform="rotate(90 387.333 183)">标量输运</text>
+    <text x="348" y="34">浮力</text>
+    <text x="240" y="109">液滴输运</text>
+    <text x="240" y="265">液滴热力学</text>
+  </g>
+</svg>
