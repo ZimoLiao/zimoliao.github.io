@@ -120,10 +120,47 @@ _styles: |
   }
 ---
 
+<section class="gallery-section" aria-labelledby="gallery-virga">
+  <h2 id="gallery-virga" class="gallery-section-title type-section-title">Virga beneath marine stratocumulus</h2>
+  <p class="gallery-section-description type-body">
+    Drizzle falls from a layer of marine <a href="https://cloudatlas.wmo.int/en/stratocumulus-sc.html">stratocumulus</a> into drier air and evaporates before reaching the surface.
+    The faint streaks hanging beneath the cloud are known as <a href="https://cloudatlas.wmo.int/en/clouds-supplementary-features-virga.html">virga</a>.
+  </p>
+  <div class="gallery-grid gallery-grid--paired">
+    <figure class="gallery-item">
+      <div class="gallery-media gallery-media--natural">
+        <video width="1000" height="1440" controls autoplay muted loop playsinline preload="metadata">
+          <source src="{{ '/assets/video/gallery/virga-cloud.mp4' | relative_url }}" type="video/mp4">
+        </video>
+      </div>
+      <figcaption class="gallery-caption type-body">
+        <span class="gallery-caption-label">Cloud and virga.</span> Volume renderings viewed from the side (top) and looking up from the ground (bottom).
+      </figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <div class="gallery-media gallery-media--natural">
+        <video width="1000" height="1440" controls autoplay muted loop playsinline preload="metadata">
+          <source src="{{ '/assets/video/gallery/virga-drops.mp4' | relative_url }}" type="video/mp4">
+        </video>
+      </div>
+      <figcaption class="gallery-caption type-body">
+        <span class="gallery-caption-label">Droplet motion.</span> Droplets are colored by radius (top) and vertical velocity (bottom). Red indicates downward motion and blue upward motion.
+      </figcaption>
+    </figure>
+  </div>
+  <p class="gallery-caption type-body">
+    <span class="gallery-caption-label">Simulation details.</span> The super-droplet method models condensation, evaporation and collision–coalescence in a three-dimensional simulation of marine stratocumulus.
+    The <span class="math">\(1600\,\mathrm{m} \times 576\,\mathrm{m} \times 1152\,\mathrm{m}\)</span> domain is discretized on a
+    <span class="math">\(160 \times 64 \times 144\)</span> grid. Both animations show <span class="math">\(20\,\mathrm{min}\)</span> of cloud evolution, starting with
+    <span class="math">\(13\,369\,344\)</span> super-droplets.
+  </p>
+</section>
+
 <section class="gallery-section" aria-labelledby="gallery-barchan">
   <h2 id="gallery-barchan" class="gallery-section-title type-section-title">Formation of a subaqueous barchan dune</h2>
   <p class="gallery-section-description type-body">
-    An initially conical pile of glass beads settles in still water. As water flows from left to right, the pile develops two downstream horns and takes on a crescent shape.
+    An initially conical pile of glass beads settles in still water. Water flowing from left to right reshapes the pile into a crescent-shaped
+    <a href="https://en.wikipedia.org/wiki/Barchan">barchan dune</a> with two horns pointing downstream.
     For a qualitative comparison, see <a href="https://arxiv.org/pdf/1712.07162#page=2">Fig. 2(a)</a> in
     <a href="https://doi.org/10.1103/PhysRevE.96.062906">Alvarez and Franklin, <em>Phys. Rev. E</em> <strong>96</strong>, 062906 (2017)</a>.
   </p>
@@ -152,7 +189,7 @@ _styles: |
   </div>
   <p class="gallery-caption type-body">
     <span class="gallery-caption-label">Simulation details.</span> The simulation uses two-way coupling between the water flow and a soft-sphere discrete element model of the grains, including friction and rolling resistance.
-    A total of <span class="math">\(63309\)</span> glass beads, <span class="math">\(0.4\)</span>–<span class="math">\(0.6\,\mathrm{mm}\)</span> in diameter, move over a bed of <span class="math">\(76800\)</span> fixed beads.
+    A total of <span class="math">\(63\,309\)</span> glass beads, <span class="math">\(0.4\)</span>–<span class="math">\(0.6\,\mathrm{mm}\)</span> in diameter, move over a bed of <span class="math">\(76\,800\)</span> fixed beads.
     The mean flow speed reaches <span class="math">\(0.294\,\mathrm{m/s}\)</span>.
     The <span class="math">\(160\,\mathrm{mm} \times 120\,\mathrm{mm} \times 25\,\mathrm{mm}\)</span> domain is discretized on a
     <span class="math">\(320 \times 300 \times 80\)</span> grid.
@@ -162,8 +199,10 @@ _styles: |
 <section class="gallery-section" aria-labelledby="gallery-volcano">
   <h2 id="gallery-volcano" class="gallery-section-title type-section-title">Volcanic eruption plume</h2>
   <p class="gallery-section-description type-body">
-    Hot water vapor and volcanic ash rise through a windless, stratified atmosphere and spread out to form an umbrella cloud.
-    This idealized simulation is based on the 1991 eruption of Mount Pinatubo in the Philippines, with the setup adapted from
+    Hot water vapor and volcanic ash rise through a windless, stratified atmosphere in an
+    <a href="https://volcanoes.usgs.gov/volcanic_ash/glossary/eruption_column.html">eruption column</a> that spreads out at high altitude to form an umbrella cloud.
+    This idealized simulation is based on the <a href="https://www.usgs.gov/media/images/giant-ash-cloud-eruption-mount-pinatubo-1991">1991 eruption of Mount Pinatubo</a>
+    in the Philippines, with the setup adapted from
     <a href="https://doi.org/10.1016/j.jvolgeores.2016.01.017">Costa et al., <em>J. Volcanol. Geotherm. Res.</em> <strong>326</strong>, 2–25 (2016)</a>.
   </p>
   <div class="gallery-grid">
