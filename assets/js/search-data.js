@@ -41,7 +41,7 @@ ninja.data = [{
         
           title: "利用 Agent 开发多物理场求解器",
         
-        description: "从云滴、火山灰到水下沙丘，谈谈我如何与 Agent 一起设计、验证和迭代多物理场求解器。",
+        description: "从云雨演化、火山喷发到沙丘形成，谈谈我如何与 Agent 一起设计、验证和迭代开发多物理场求解器。",
         section: "Posts",
         handler: () => {
           
